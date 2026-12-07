@@ -28,6 +28,7 @@ import PaperAttendeeAnswers from './PaperAttendeeAnswers.svelte'
 import PaperAttendeeBlock from './PaperAttendeeBlock.svelte'
 import PaperBirthDate from './PaperBirthDate.svelte'
 import PaperCheckbox from './PaperCheckbox.svelte'
+import PaperFaq from './PaperFaq.svelte'
 import PaperField from './PaperField.svelte'
 import PaperGiftAsk from './PaperGiftAsk.svelte'
 import PaperHowToPay from './PaperHowToPay.svelte'
@@ -36,11 +37,12 @@ import PaperTotal from './PaperTotal.svelte'
 import { REGISTER_ADDRESS } from './REGISTER_ADDRESS'
 
 /* The paper form itself: a fixed Letter-width sheet that renders identically on screen and on
-   paper, so what an organizer sees before pressing Print is what comes out. It runs to two pages —
+   paper, so what an organizer sees before pressing Print is what comes out. It runs to three pages —
    every field is sized for handwriting, and sections carry break-inside-avoid so a page break lands
    between blocks rather than through one. Page 1 is the contact (with their own answers), the
    household and the gift ask; page 2 the other attendees, the total, how to pay and the
-   signature. The gift ask sits on page 1 because page 2 has no room left for it. */
+   signature; page 3 the FAQ, which the reader keeps. The gift ask sits on page 1 because page 2 has
+   no room left for it. */
 let {
     title,
     year,
@@ -215,4 +217,7 @@ let deadline = $derived(lockDate ? ` by ${formatReunionDateTime(lockDate, 'day')
         <PaperField label="Signature" />
         <PaperField label="Date" boxes={[2, 2, 4]} separator="/" hint="MMDDYYYY" />
     </footer>
+
+    <!-- Page 3, after the signature: the answers to keep, not part of what is mailed back. -->
+    <PaperFaq {tiers} {lockDate} {dateRange} />
 </div>
