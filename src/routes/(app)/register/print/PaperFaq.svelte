@@ -112,7 +112,7 @@ let whenAndWhere = $derived(
                         Yes. Mail pages 1 and 2 of this form, with your check if you pay by check,
                         to
                         {CHECK_PAYEE}, {MAILING_ADDRESS}. For another copy, print one at
-                        {siteAddress('/register/print')} or email us.
+                        {siteAddress('/register/print')} or email the organizers at {CONTACT_EMAIL}.
                     </p>
                 </div>
                 <div class={ITEM}>
