@@ -55,8 +55,8 @@ let documentTitle = $derived.by(() => {
             <div>
                 <h1>Printable registration form</h1>
                 <p class="text-muted-foreground mt-1 text-sm">
-                    Two pages, sized to be filled in by hand. Print it and mail it to {MAILING_ADDRESS}
-                    — or save it as a PDF from the print dialog.
+                    Three pages: two to fill in by hand and mail to {MAILING_ADDRESS}, and the FAQ
+                    to keep. Print it or save it as a PDF from the print dialog.
                 </p>
             </div>
             <Button onclick={handlePrint}>

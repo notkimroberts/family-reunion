@@ -1,17 +1,20 @@
 <script module lang="ts">
-const GROUP_LABEL = 'text-[9px] font-semibold uppercase tracking-widest text-neutral-500'
+/* As many letter boxes as fit beside the number and the birth date: 692px inside the block's
+   border and padding, less 18 + 8 for the number and 8 + 196 for the date, is 462px of 21px boxes. */
+const NAME_BOXES = 22
 </script>
 
 <script lang="ts">
 import type { TierOption } from '../types'
 import PaperAttendeeAnswers from './PaperAttendeeAnswers.svelte'
 import PaperBirthDate from './PaperBirthDate.svelte'
+import PaperField from './PaperField.svelte'
 
 /* One guest, written into a block rather than a table row. The table this replaced fitted five
    people on one page by giving each name 150px and each answer an unlabeled 22px cell — legible
-   to read, unwritable to fill in with a pen. A block gives the name a 4in rule and every answer a
-   labeled tick box, and the sheet is allowed to run to a second page. The contact's own answers are
-   in section 1, so every block here is someone else. */
+   to read, unwritable to fill in with a pen. A block gives the name a row of letter boxes and every
+   answer a labeled circle, and the sheet is allowed to run to a second page. The contact's own
+   answers are in section 1, so every block here is someone else. */
 let { index, tiers }: { index: number; tiers: TierOption[] } = $props()
 </script>
 
@@ -25,10 +28,7 @@ let { index, tiers }: { index: number; tiers: TierOption[] } = $props()
             class="flex h-[18px] w-[18px] shrink-0 items-center justify-center border border-neutral-700 text-[10px] font-bold">
             {index}
         </span>
-        <div class="flex flex-1 flex-col gap-0.5">
-            <span class={GROUP_LABEL}>Full name</span>
-            <div class="h-7 border-b border-neutral-500"></div>
-        </div>
+        <PaperField label="Full name" boxes={NAME_BOXES} class="flex-1" />
         <PaperBirthDate />
     </div>
     <PaperAttendeeAnswers {tiers} />

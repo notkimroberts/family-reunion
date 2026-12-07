@@ -6,4 +6,4 @@
    keep", the other "shirts, and keep" — which is how a second sentence appears in one place and
    not the other. */
 export const DONATION_PURPOSE =
-    'Gifts cover the venue and the food, and keep the price of a place down for everyone. Anything left funds the next reunion.'
+    'Gifts cover the venue and the food, and keep the total price down for everyone. Anything remaining will be applied to the next reunion.'

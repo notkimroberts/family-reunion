@@ -12,6 +12,10 @@ const ATTENDEE_NUMBERS = Array.from({ length: PAPER_ATTENDEE_ROWS }, (_, index) 
 const SECTION = 'flex break-inside-avoid flex-col gap-1.5'
 const SECTION_TITLE = 'text-[10px] font-bold uppercase tracking-widest text-neutral-600'
 const NOTE = 'text-[9px] leading-snug text-neutral-600'
+/* Letter boxes per field, sized to the 710px between the print margins (8.5in less 2 × 14mm) at 21px
+   a box, with the 20px gaps between fields: 16 + 16 names, 33 for an email, 22 + 10 for the street
+   line, 20 + 2 + 5 for city, state and ZIP. */
+const ROW = 'flex items-start gap-x-5'
 </script>
 
 <script lang="ts">
@@ -19,10 +23,12 @@ import { APP_NAME, CONTACT_EMAIL, CONTACT_PHONE } from '$lib/general/constants'
 import { isChildTierLabel } from '$lib/general/tiers'
 import { formatReunionDateTime } from '$lib/utils'
 import type { TierOption } from '../types'
+import { HOST_HOTEL_ADDRESS } from './HOST_HOTEL_ADDRESS'
 import PaperAttendeeAnswers from './PaperAttendeeAnswers.svelte'
 import PaperAttendeeBlock from './PaperAttendeeBlock.svelte'
 import PaperBirthDate from './PaperBirthDate.svelte'
 import PaperCheckbox from './PaperCheckbox.svelte'
+import PaperFaq from './PaperFaq.svelte'
 import PaperField from './PaperField.svelte'
 import PaperGiftAsk from './PaperGiftAsk.svelte'
 import PaperHowToPay from './PaperHowToPay.svelte'
@@ -31,11 +37,12 @@ import PaperTotal from './PaperTotal.svelte'
 import { REGISTER_ADDRESS } from './REGISTER_ADDRESS'
 
 /* The paper form itself: a fixed Letter-width sheet that renders identically on screen and on
-   paper, so what an organizer sees before pressing Print is what comes out. It runs to two pages —
+   paper, so what an organizer sees before pressing Print is what comes out. It runs to three pages —
    every field is sized for handwriting, and sections carry break-inside-avoid so a page break lands
    between blocks rather than through one. Page 1 is the contact (with their own answers), the
    household and the gift ask; page 2 the other attendees, the total, how to pay and the
-   signature. The gift ask sits on page 1 because page 2 has no room left for it. */
+   signature; page 3 the FAQ, which the reader keeps. The gift ask sits on page 1 because page 2 has
+   no room left for it. */
 let {
     title,
     year,
@@ -101,17 +108,15 @@ let deadline = $derived(lockDate ? ` by ${formatReunionDateTime(lockDate, 'day')
 
     <section class={SECTION}>
         <h2 class={SECTION_TITLE}>
-            1 · About you, the person we contact — list only the others in section {ATTENDEE_SECTION}
+            1 · About you, the person we contact — list additional registrants in section {ATTENDEE_SECTION}
         </h2>
-        <div class="grid grid-cols-2 gap-x-5">
-            <PaperField label="First name" />
-            <PaperField label="Last name" />
+        <div class={ROW}>
+            <PaperField label="First name" boxes={16} />
+            <PaperField label="Last name" boxes={16} />
         </div>
-        <!-- items-start: the date blanks carry captions under their rules, so bottom alignment would set
-             their rules above the email and phone rules. -->
-        <div class="flex items-start gap-x-5">
-            <PaperField label="Email address" class="flex-[1.4]" />
-            <PaperField label="Phone number" class="flex-1" />
+        <PaperField label="Email address" boxes={33} />
+        <div class={ROW}>
+            <PaperField label="Phone number" boxes={[3, 3, 4]} separator="–" />
             <PaperBirthDate />
         </div>
         <PaperAttendeeAnswers tiers={contactTiers} />
@@ -119,14 +124,14 @@ let deadline = $derived(lockDate ? ` by ${formatReunionDateTime(lockDate, 'day')
 
     <section class={SECTION}>
         <h2 class={SECTION_TITLE}>2 · Mailing address</h2>
-        <div class="grid grid-cols-2 gap-x-5">
-            <PaperField label="Street address" />
-            <PaperField label="Apartment, suite (if any)" />
+        <div class={ROW}>
+            <PaperField label="Street address" boxes={22} />
+            <PaperField label="Apartment, suite (if any)" boxes={10} />
         </div>
-        <div class="grid grid-cols-[2fr_1fr_1fr] gap-x-5">
-            <PaperField label="City" />
-            <PaperField label="State" />
-            <PaperField label="ZIP code" />
+        <div class={ROW}>
+            <PaperField label="City" boxes={20} />
+            <PaperField label="State" boxes={2} />
+            <PaperField label="ZIP code" boxes={5} />
         </div>
         <p class={NOTE}>
             If anyone in your party lives at a different address, write their name and address on
@@ -151,9 +156,14 @@ let deadline = $derived(lockDate ? ` by ${formatReunionDateTime(lockDate, 'day')
                 {HOST_HOTEL.name} is half a block from the reunion. Your answer tells us how much of the
                 block to hold, so please mark one even if you are not certain.
                 {#if HOST_HOTEL.bookingUrl}
-                    <!-- Printed as text, not linked: a paper form is typed from, not clicked. -->
-                    Book our room block at {HOST_HOTEL.bookingUrl}{#if HOST_HOTEL.bookingDeadline}
-                        — the rate holds until {HOST_HOTEL.bookingDeadline}{/if}.
+                    <!-- Printed as text, not linked: a paper form is typed from, not clicked. The short
+                         address, not the booking URL: /host-hotel redirects to it, and nobody types a
+                         60-character Hyatt link from paper. -->
+                    Book with our room block at
+                    <span class="font-semibold text-black">{HOST_HOTEL_ADDRESS}</span
+                    >{HOST_HOTEL.bookingDeadline
+                        ? ` — the rate holds until ${HOST_HOTEL.bookingDeadline}`
+                        : ''}.
                 {/if}
             </p>
         </section>
@@ -205,6 +215,9 @@ let deadline = $derived(lockDate ? ` by ${formatReunionDateTime(lockDate, 'day')
     <footer
         class="grid break-inside-avoid grid-cols-[2fr_1fr] items-end gap-x-5 border-t border-neutral-400 pt-2">
         <PaperField label="Signature" />
-        <PaperField label="Date" />
+        <PaperField label="Date" boxes={[2, 2, 4]} separator="/" hint="MMDDYYYY" />
     </footer>
+
+    <!-- Page 3, after the signature: the answers to keep, not part of what is mailed back. -->
+    <PaperFaq {tiers} {lockDate} {dateRange} />
 </div>
