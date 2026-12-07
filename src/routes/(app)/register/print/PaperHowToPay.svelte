@@ -22,7 +22,8 @@ let { deadline }: { deadline: string } = $props()
         Mail this signed form to {CHECK_PAYEE}, {MAILING_ADDRESS}{deadline}.
     </p>
     <p class="text-[10px] leading-snug">
-        Pay {offlinePaymentMethods(ZELLE_RECIPIENT)}. Never make a check out to a person.
+        Pay {offlinePaymentMethods(ZELLE_RECIPIENT)}. Never make a check out to a person for this
+        event.
     </p>
     <!-- Paper is where the code earns its place: the reader holds the sheet and scans it with the
          phone that pays. -->

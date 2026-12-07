@@ -20,7 +20,7 @@ let { tiers }: { tiers: TierOption[] } = $props()
         <tr class="text-left text-[8px] tracking-widest text-neutral-500 uppercase">
             <th class="px-1.5 pb-0.5 font-semibold">Item</th>
             <th class="px-1.5 pb-0.5 text-right font-semibold">Price</th>
-            <th class="px-1.5 pb-0.5 text-center font-semibold">People, with you</th>
+            <th class="px-1.5 pb-0.5 text-center font-semibold">People, including you</th>
             <th class="px-1.5 pb-0.5 text-right font-semibold">Amount</th>
         </tr>
     </thead>
