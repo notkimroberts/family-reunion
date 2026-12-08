@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            body {
+                width: 1080px;
+                height: 1350px;
+                background: #182632;
+                font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+                color: #efe5cf;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .photo {
+                width: 1080px;
+                height: 500px;
+                object-fit: cover;
+                object-position: 50% 62%;
+                display: block;
+            }
+            .body {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 56px 90px 64px;
+            }
+            .top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .logo {
+                width: 320px;
+            }
+            .tag {
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: #93a4b6;
+            }
+            h1 {
+                font-size: 112px;
+                font-weight: 800;
+                letter-spacing: -0.035em;
+                line-height: 0.95;
+                margin-top: 40px;
+            }
+            h1 em {
+                font-style: normal;
+                color: #e8b04a;
+            }
+            .lede {
+                font-size: 34px;
+                font-weight: 500;
+                line-height: 1.35;
+                color: #cfd8e2;
+                margin-top: 32px;
+                margin-bottom: 48px;
+            }
+            .lede b {
+                color: #efe5cf;
+                font-weight: 700;
+            }
+            .rows {
+                margin-top: auto;
+                border-top: 3px solid #efe5cf;
+            }
+            .row {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                padding: 26px 0;
+                border-bottom: 3px solid #3a4b5c;
+            }
+            .row b {
+                font-size: 48px;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+            }
+            .row span {
+                font-size: 28px;
+                font-weight: 600;
+                color: #93a4b6;
+                text-align: right;
+            }
+            .row span strong {
+                display: block;
+                color: #efe5cf;
+                font-size: 32px;
+            }
+        </style>
+    </head>
+    <body>
+        <img class="photo" src="envelope.jpg" />
+        <div class="body">
+            <div class="top">
+                <img class="logo" src="../../../static/brand/logo-wordmark-dark.png" />
+                <div class="tag">Reunion 2027</div>
+            </div>
+            <h1>Check your<br /><em>mailbox.</em></h1>
+            <p class="lede">
+                <b>Paper registration forms are in the mail.</b> Fill yours in, sign it and mail it
+                back. Pay by check or Zelle.
+            </p>
+            <div class="rows">
+                <div class="row">
+                    <b>By mail</b>
+                    <span
+                        ><strong>PO Box 234, Newton, MA 02456</strong>Checks to Patterson Reunion
+                        Association</span
+                    >
+                </div>
+                <div class="row">
+                    <b>Online</b>
+                    <span
+                        ><strong>pattersonfamilyreunion.com</strong>July 23–25, 2027 · Oakland,
+                        CA</span
+                    >
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            body {
+                width: 1080px;
+                height: 1350px;
+                background: #182632;
+                font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+                color: #efe5cf;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .photo {
+                width: 1080px;
+                height: 820px;
+                object-fit: cover;
+                object-position: 50% 55%;
+                display: block;
+            }
+            .body {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 56px 90px 64px;
+            }
+            .tag {
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: #93a4b6;
+            }
+            h1 {
+                font-size: 96px;
+                font-weight: 800;
+                letter-spacing: -0.035em;
+                line-height: 0.98;
+                margin-top: 20px;
+            }
+            h1 em {
+                font-style: normal;
+                color: #e8b04a;
+            }
+            .foot {
+                margin-top: auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                border-top: 3px solid #efe5cf;
+                padding-top: 26px;
+                font-size: 32px;
+                font-weight: 700;
+            }
+            .foot span {
+                color: #93a4b6;
+                font-weight: 600;
+                font-size: 28px;
+            }
+        </style>
+    </head>
+    <body>
+        <img class="photo" src="labels.jpg" />
+        <div class="body">
+            <div class="tag">Patterson Family Reunion 2027</div>
+            <h1>Paper forms are<br /><em>on their way.</em></h1>
+            <div class="foot">
+                pattersonfamilyreunion.com<span>July 23–25, 2027 · Oakland, CA</span>
+            </div>
+        </div>
+    </body>
+</html>
