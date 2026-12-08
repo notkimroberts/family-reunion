@@ -56,7 +56,7 @@ let priceRows = $derived(
         <p>
             Yes! We will mail paper registration forms to the address we have on file for your
             family. You can also <a class={FAQ_LINK_CLASS} href="/register/print">print one</a>.
-            Mail the completed form, with your check if you pay by check, to:
+            Mail the completed form, along with your check, to:
         </p>
         <p class="text-foreground font-medium">{CHECK_PAYEE}, {MAILING_ADDRESS}</p>
         <p>
@@ -75,8 +75,8 @@ let priceRows = $derived(
 
     <FaqItem question="How do I add someone or change my registration?">
         <p>
-            Email the organizers. Tell us the name on the registration and what to change. We make
-            the change and send you an email when it is done.
+            Send us an email. Tell us the name on the registration and what to change. You will
+            receive a confirmation email.
         </p>
         <OrganizerEmail />
     </FaqItem>

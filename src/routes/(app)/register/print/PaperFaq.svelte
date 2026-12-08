@@ -109,9 +109,9 @@ let whenAndWhere = $derived(
                 <div class={ITEM}>
                     <p class={QUESTION}>Can I register by mail?</p>
                     <p class={ANSWER}>
-                        Yes. Mail pages 1 and 2 of this form, with your check if you pay by check,
-                        to
-                        {CHECK_PAYEE}, {MAILING_ADDRESS}. For another copy, print one at
+                        Yes. Mail pages 1 and 2 of this form, along with your check, to
+                        {CHECK_PAYEE}, {MAILING_ADDRESS}. For another copy of this form, print one
+                        at
                         {siteAddress('/register/print')} or email the organizers at {CONTACT_EMAIL}.
                     </p>
                 </div>
@@ -127,9 +127,8 @@ let whenAndWhere = $derived(
                 <div class={ITEM}>
                     <p class={QUESTION}>How do I add someone or change my registration?</p>
                     <p class={ANSWER}>
-                        Email the organizers at {CONTACT_EMAIL}. Tell us the name on the
-                        registration and what to change. We make the change and send you an email
-                        when it is done.
+                        Send us an email at {CONTACT_EMAIL}. Tell us the name on the registration
+                        and what to change. You will receive a confirmation email.
                     </p>
                 </div>
             </div>
@@ -147,7 +146,8 @@ let whenAndWhere = $derived(
                 </div>
                 <div class={ITEM}>
                     <p class={QUESTION}>
-                        How do I know a message asking for money is really from you?
+                        How do I know which communications about payment are really from the
+                        Patterson Family Reunion?
                     </p>
                     <p class={ANSWER}>{paymentSafetyCopyValue.lede} We never ask for:</p>
                     <ul class={LIST}>
@@ -158,7 +158,7 @@ let whenAndWhere = $derived(
                     <p class={ANSWER}>{paymentSafetyCopyValue.verifyLine}</p>
                 </div>
                 <div class={ITEM}>
-                    <p class={QUESTION}>Can I give to the reunion if I cannot come?</p>
+                    <p class={QUESTION}>Can I donate to the reunion if I don't attend?</p>
                     <p class={ANSWER}>
                         {DONATION_LEDE} Give any amount at {siteAddress('/donate')}. If you
                         register, you can also add a gift on this form.
