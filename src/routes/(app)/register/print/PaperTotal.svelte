@@ -27,7 +27,7 @@ let { tiers }: { tiers: TierOption[] } = $props()
     <tbody>
         {#each tiers as tier (tier.id)}
             <tr>
-                <td class={CELL}>{tier.label}</td>
+                <td class="{CELL} whitespace-nowrap">{tier.label}</td>
                 <td class="{CELL} text-right">{formatUsd(tier.priceCents)}</td>
                 <td class="{CELL} text-center">× <span class={WRITE_IN}></span></td>
                 <td class={CELL}>
