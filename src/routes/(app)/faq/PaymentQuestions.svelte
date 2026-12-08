@@ -48,7 +48,8 @@ let methods = $derived(paymentMethods(zelleRecipient))
         </ul>
     </FaqItem>
 
-    <FaqItem question="How do I know a message asking for money is really from you?">
+    <FaqItem
+        question="How do I know which communications about payment are really from the Patterson Family Reunion?">
         <p>{paymentSafetyCopyValue.lede} We never ask for:</p>
         <ul class="flex list-disc flex-col gap-1 ps-5">
             {#each paymentSafetyCopyValue.neverAskedFor as item (item)}
@@ -60,7 +61,7 @@ let methods = $derived(paymentMethods(zelleRecipient))
             <span>{paymentSafetyCopyValue.verifyLine}</span>
         </p>
     </FaqItem>
-    <FaqItem question="Can I give to the reunion if I cannot come?">
+    <FaqItem question="Can I donate to the reunion if I don't attend?">
         <p>{DONATION_LEDE}</p>
         <p>
             Give any amount on the <a class={FAQ_LINK_CLASS} href="/donate">donate page</a>. If you
