@@ -26,7 +26,9 @@ let problems = $derived(flattenFormErrors(errors))
         {#if problems.length > 0}
             <AlertDescription>
                 <ul class="flex list-disc flex-col gap-1 pl-4">
-                    {#each problems as problem (problem)}
+                    <!-- Keyed by position: one field can carry the same message twice, and a
+                         duplicate key throws each_key_duplicate. -->
+                    {#each problems as problem, i (i)}
                         <li>{problem}</li>
                     {/each}
                 </ul>

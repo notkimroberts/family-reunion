@@ -76,7 +76,9 @@ let {
                         {selfTierId ? '$' + formatPrice(getTierPriceCents(selfTierId, tiers)) : ''}
                     </span>
                 </div>
-                {#each members as member (member.name + member.tierId)}
+                <!-- Keyed by position: a form member has no id, and name + tier is not unique — two
+                     people with the same name and tier threw each_key_duplicate in production. -->
+                {#each members as member, i (i)}
                     <div class="flex items-center justify-between text-sm">
                         <span class="mr-2 truncate">{member.name}</span>
                         <span class="shrink-0 tabular-nums"
