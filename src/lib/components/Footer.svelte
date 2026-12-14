@@ -1,6 +1,7 @@
 <script lang="ts">
-import { APP_NAME, FACEBOOK_GROUP_URL } from '$lib/general/constants'
+import { APP_NAME, FACEBOOK_GROUP_URL, INSTAGRAM_URL } from '$lib/general/constants'
 import FacebookIcon from './FacebookIcon.svelte'
+import InstagramIcon from './InstagramIcon.svelte'
 
 const year = new Date().getFullYear()
 const githubUrl = 'https://github.com/notkimroberts/family-reunion'
@@ -16,6 +17,14 @@ const githubUrl = 'https://github.com/notkimroberts/family-reunion'
                 aria-label="Facebook"
                 class="opacity-70 transition-opacity hover:opacity-100">
                 <FacebookIcon class="h-5 w-5" />
+            </a>
+            <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="opacity-70 transition-opacity hover:opacity-100">
+                <InstagramIcon class="h-5 w-5" />
             </a>
             <a
                 href={githubUrl}
