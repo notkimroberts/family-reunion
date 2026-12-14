@@ -10,9 +10,8 @@ Image: `post.png` (1080×1350, 4:5, rendered at 2×). Rebuild with
 Book your family's places at the 2027 Patterson Family Reunion. Everyone in your household goes in
 one registration. Register at pattersonfamilyreunion.com.
 
-Can't make it to Oakland? Give to the reunion at pattersonfamilyreunion.com/donate. Gifts cover the
-venue and the food and keep the price of a place down for everyone. Anything left funds the next
-reunion.
+Can't make it to Oakland? Give to the reunion at pattersonfamilyreunion.com/donate. Gifts keep the
+total price down for everyone. Anything remaining will be applied to the next reunion.
 
 We are on Instagram now too! Follow @thepattersonfamilyreunion for news and photos:
 https://www.instagram.com/thepattersonfamilyreunion
