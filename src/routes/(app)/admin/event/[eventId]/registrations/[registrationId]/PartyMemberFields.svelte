@@ -1,5 +1,5 @@
 <script lang="ts">
-import { DatePicker } from '$lib/components'
+import { BirthDateField } from '$lib/components'
 import { Input } from '$lib/components/ui/input'
 import { formatPrice } from '$lib/utils'
 import ShirtSizeSelect from '../../../../../register/ShirtSizeSelect.svelte'
@@ -70,10 +70,7 @@ let {
         </div>
         <div class="flex flex-col gap-1.5">
             <label for="dob-{row.memberId}" class="text-sm font-medium">Birthday</label>
-            <DatePicker
-                id="dob-{row.memberId}"
-                bind:value={row.birthDate}
-                placeholder="Not recorded" />
+            <BirthDateField id="dob-{row.memberId}" bind:value={row.birthDate} />
         </div>
         <div class="flex flex-col gap-1.5">
             <label for="veg-{row.memberId}" class="text-sm font-medium">Vegetarian meal?</label>
