@@ -1,6 +1,6 @@
 export { default as AdminDataView } from './AdminDataView.svelte'
 export { default as AppHeader } from './AppHeader.svelte'
-export { default as DatePicker } from './DatePicker.svelte'
+export { default as BirthDateField } from './BirthDateField.svelte'
 export { default as DateTimeField } from './DateTimeField.svelte'
 export { default as Divider } from './Divider.svelte'
 export { default as DonationAmountPicker } from './DonationAmountPicker.svelte'

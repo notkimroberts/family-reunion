@@ -1,7 +1,7 @@
 <script lang="ts">
 import { TriangleAlert, UserCircle } from '@lucide/svelte'
 import { tick } from 'svelte'
-import { DatePicker } from '$lib/components'
+import { BirthDateField } from '$lib/components'
 import { Alert, AlertDescription, AlertTitle } from '$lib/components/ui/alert'
 import { Button } from '$lib/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card'
@@ -181,10 +181,7 @@ export async function save() {
                             <span class="text-muted-foreground text-xs font-normal"
                                 >(optional)</span>
                         </label>
-                        <DatePicker
-                            id="selfBirthDate"
-                            bind:value={info.birthDate}
-                            placeholder="Your birthday" />
+                        <BirthDateField id="selfBirthDate" bind:value={info.birthDate} />
                     </div>
                     <div class="space-y-1.5">
                         <label for="contactPhone" class="text-sm font-medium">

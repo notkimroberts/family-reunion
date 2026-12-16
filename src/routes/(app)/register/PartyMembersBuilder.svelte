@@ -1,6 +1,6 @@
 <script lang="ts">
 import { Plus, Trash2 } from '@lucide/svelte'
-import { DatePicker } from '$lib/components'
+import { BirthDateField } from '$lib/components'
 import { Button } from '$lib/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card'
 import { Input } from '$lib/components/ui/input'
@@ -240,10 +240,7 @@ function handleRemoveMember(index: number) {
                             <span class="text-muted-foreground text-xs font-normal"
                                 >(optional)</span>
                         </label>
-                        <DatePicker
-                            id="new-bday"
-                            bind:value={newBirthDate}
-                            placeholder="Their birthday" />
+                        <BirthDateField id="new-bday" bind:value={newBirthDate} />
                     </div>
                 </div>
             </div>

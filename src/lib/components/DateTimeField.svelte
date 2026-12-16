@@ -16,9 +16,8 @@ import { formatReunionDateTime, parseReunionWallClock, toReunionWallClock } from
    itself is the right one — a native wheel picker, a Tab stop in every browser, no JavaScript — so
    this puts the affordance around it rather than replacing it.
 
-   NOT the DatePicker component: that one is date-only and carries maxValue={today()}, because it
-   exists for birthdays. Every date on this page is a future datetime, so DatePicker could not express
-   any of them.
+   NOT BirthDateField: that one is date-only, refuses future dates and exists for birthdays. Every
+   date on this page is a future datetime.
 
    `echo` reads the value back with the same pair the server and the public pages use —
    parseReunionWallClock in, formatReunionDateTime out — so the box, the saved instant and the deadline

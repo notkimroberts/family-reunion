@@ -22,8 +22,7 @@ const ADMIN_DIRS = [
     'src/routes/(app)/admin/event/[eventId]/registrations/new',
 ]
 
-/* Fields the registrant fills. DatePicker is excluded — it is a Popover with a text input, so the
-   input itself is the Tab stop. */
+/* Fields the registrant fills. BirthDateField lives in $lib/components and is checked below. */
 const FIELD_COMPONENTS = [
     'StateSelect.svelte',
     'TierSelect.svelte',
@@ -56,6 +55,15 @@ describe('registration form fields are keyboard reachable', () => {
             ).toEqual([])
         },
     )
+
+    /* The birthday was a bits-ui Calendar whose year dropdown opened on the current year, so a
+       month and day picked without the year saved this year (two of the first seven birthdays).
+       It is now typed fields; a calendar brought back would bring that back too. */
+    it('BirthDateField is typed fields, not a calendar', () => {
+        const source = readFileSync('src/lib/components/BirthDateField.svelte', 'utf8')
+        expect(source).toMatch(/NativeSelect/)
+        expect(source).not.toMatch(/Calendar|from 'bits-ui'/)
+    })
 
     it('the shared native select is styled to match Input and carries its own chevron', () => {
         const source = readFileSync(
